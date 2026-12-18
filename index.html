@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marquei</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.22/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+     <header id="cabecalho">
+        <nav>
+            <ul>
+                <li><a href="#logo">#</a></li>
+
+                <li class="links">
+                    <a href="#" id="link-abrir-cadastro">Criar nova conta</a>
+                    <a href="#" id="link-abrir-login">Fazer Login</a>
+                    <a href="#contatos">Contatos</a>
+
+                    <span id="info-usuario-logado" class="oculto">
+                        Olá <strong id="nome-usuario-topo">Cliente</strong>
+                        <a href="#" id="btn-sair" style="color: #ef4444;">Sair</a>
+                    </span>
+                </li>
+            </ul>
+        </nav>
+     </header> 
+
+     <!-- CONTEÚDO PRINCIPAL-->
+     <main class="container">
+
+         
+         <section id="msg_bem_vindo">
+             <h1>Seja bem-vindo</h1>
+            </section>
+            
+            <section id="reservas">
+                <h2>Reserve o seu horário aqui:</h2>
+            </section>
+            
+        <section id="secao_calendario">
+            <div id="calendario"></div>
+        </section>
+     </main>
+     
+     <div id="barra-pagamento" class="barra-flutuante oculto">
+        <div class="info-reserva">
+            <span class="label">Horário selecionado:</span>
+            <strong id="texto-reserva">--/ -- às --:--</strong>
+        </div>
+        <button id="btn-confirmar" class="btn-verde">Ir para o pagamento</button>
+     </div>
+
+    <!--MODAL DE LOGIN E CADASTRO-->
+     <div id="modal-auth" class="modal-overlay oculto">
+  <div class="modal-box">
+    <button id="fechar-modal-auth" class="btn-fechar">&times;</button>
+    
+    <!-- Abas Entrar / Criar Conta -->
+    <div class="abas-pagamento">
+      <button type="button" class="aba-auth ativa" data-form="login">Fazer Login</button>
+      <button type="button" class="aba-auth" data-form="cadastro">Criar Nova Conta</button>
+    </div>
+
+    <!-- Formulário de LOGIN -->
+    <form id="form-login" class="form-auth">
+      <input type="email" id="login-email" placeholder="Seu e-mail" required>
+      <input type="password" id="login-senha" placeholder="Sua senha" required>
+      <button type="submit" class="btn-verde btn-full">Entrar</button>
+    </form>
+
+    <!-- Formulário de CADASTRO -->
+    <form id="form-cadastro" class="form-auth oculto">
+      <input type="text" id="cad-nome" placeholder="Seu nome completo" required>
+      <input type="tel" id="cad-telefone" placeholder="Seu WhatsApp (ex: 98 99999-9999)" required>
+      <input type="email" id="cad-email" placeholder="Seu e-mail" required>
+      <input type="password" id="cad-senha" placeholder="Crie uma senha (mín. 6 dígitos)" minlength="6" required>
+      <button type="submit" class="btn-verde btn-full">Criar Conta e Continuar</button>
+    </form>
+  </div>
+</div>
+
+    <!-- TELA FLUTUANTE (MODAL) DE PAGAMENTO -->
+
+    <div id="modal-pagamento" class="modal-overlay oculto">
+        <div class="modal-box">
+            <button id="fechar-modal" class="btn-fechar">&times;</button>
+
+            <h2>Finalizar Reserva</h2>
+
+            <div class="resumo-box">
+                <p><strong>Data/Horário:</strong> <span id="modal-horario">---</span></p>
+                <p><strong>Total a pagar:</strong> <span id="modal-valor" class="valor-destaque">R$ 0,00</span></p>
+            </div>
+
+            <div class="abas-pagamento">
+                <button type="button" class="aba ativa" data-metodo="pix">Pix (Aprovação na hora)</button>
+                <button type="button" class="aba" data-metodo="cartao">Cartão de Crédito</button>
+            </div>
+
+            <div class="areapix" class="conteudo-metodo">
+                <p class="instrucao">Escaneie o QR Code ou copie o código abaixo:</p>
+                <img id="img-qrcode" src="https://qserver.com" alt="QR Code Pix">
+
+                <div class="copia-cola">
+                    <input type="text" id="codigo-pix" value="pix..." readonly>
+                    <button type="button" id="btn-copiar-pix">Copiar</button>
+                </div>
+                <p class="avisa-status">Aguardando confirmação do pagamento...</p>
+                <p class="aviso-status">⏳ Aguardando confirmação do pagamento...</p>
+                <!-- Botão provisório para testar a gravação no banco -->
+                    <button type="button" id="btn-simular-pix" class="btn-verde btn-full" style="margin-top: 12px;">
+                        Simular Pagamento Pix Confirmado</button>
+            </div>
+
+            <div id="area-cartao" class="conteudo-metodo oculto">
+                <form action="form-cartao">
+                    <input type="text" placeholder="Número do Cartão" required>
+                    <input type="text" placeholder="Nome impresso no cartão" required>
+                    <div class="linha-dupla">
+                        <input type="text" placeholder="Validade (MM/AA)" required>
+                        <input type="text" placeholder="CVV" required>
+                    </div>
+                    <button type="submit" class="btn-verde btn-full"> Pagar com cartão</button>
+                </form>
+            </div>
+        </div>
+    </div>
+     <script src="src/js/script.js"></script>
+</body>
+</html>

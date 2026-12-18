@@ -1,0 +1,521 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+body {
+    font-family: "Inter";
+    padding: 0px 70px 0 70px;
+    background-color: #0F172A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*CABEÇALHO*/
+
+nav ul{
+    display: flex;
+    margin-top: 20px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+}
+
+nav a {
+    list-style: none;
+    text-decoration: none;
+    color: aliceblue;
+}
+.links {
+    display: flex;
+    gap: 20px;
+}
+
+/*CONTEÚDO PRINCIPAL*/
+
+#msg_bem_vindo{
+    margin: 30px auto 0 auto;
+    width: 100%;
+    max-width: 250px;
+}
+
+#msg_bem_vindo h1 {
+    color: aliceblue;
+    font-weight: 500;
+}
+
+#reservas {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+#reservas h2 {
+    display: flex;
+    justify-content: center;
+    color: aliceblue;
+    font-weight: 400;
+}
+
+:root {
+  --fc-border-color: #334155;
+  --fc-button-bg-color: #1e293b;
+  --fc-button-border-color: #334155;
+  --fc-button-text-color: #f8fafc;
+  --fc-button-hover-bg-color: #10b981;
+  --fc-button-hover-border-color: #10b981;
+  --fc-button-active-bg-color: #059669;
+  --fc-today-bg-color: rgba(16, 185, 129, 0.08); /* Destaque suave no dia de hoje */
+}
+
+#calendario {
+  background-color: #1e293b;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Título do mês */
+.fc .fc-toolbar-title {
+  font-size: 1.3rem;
+  text-transform: capitalize;
+  color: #f8fafc;
+}
+
+/* Botões do topo */
+.fc .fc-button {
+  border-radius: 8px;
+  font-weight: 600;
+  text-transform: capitalize;
+  box-shadow: none !important;
+}
+
+/* Cabeçalho dos dias (Seg, Ter...) */
+.fc .fc-col-header-cell {
+  background-color: #0f172a;
+  padding: 8px 0;
+}
+
+.fc .fc-col-header-cell-cushion {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Horários na lateral esquerda */
+.fc .fc-timegrid-slot-label-cushion {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+/* Altura das linhas (mais confortável para clicar) */
+.fc .fc-timegrid-slot {
+  height: 48px;
+}
+
+/* Estilo dos blocos ocupados */
+.fc-event {
+  border-radius: 8px;
+  border: none !important;
+  padding: 4px 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/*==========================================
+    ÁREA DE LOGIN E CADASTRO DE USUÁRIO
+  ========================================== */
+.oculto {
+  display: none !important;
+}
+
+.form-auth {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-auth input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #f8fafc;
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+.aba-auth {
+  flex: 1;
+  padding: 10px;
+  background: #0f172a;
+  color: #94a3b8;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.aba-auth.ativa {
+  background: #10b981;
+  color: #0f172a;
+  border-color: #10b981;
+}
+
+#info-usuario-logado {
+  color: #f8fafc;
+  font-size: 0.95rem;
+}
+
+/* ==========================================
+   BARRA INFERIOR FLUTUANTE DE PAGAMENTO
+   ========================================== */
+.barra-flutuante {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #0f172a;
+  border-top: 2px solid #10b981;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 999;
+  transition: transform 0.3s ease;
+}
+
+.barra-flutuante.oculto {
+  transform: translateY(100%);
+}
+
+.info-reserva {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-reserva .label {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.info-reserva strong {
+  font-size: 1.1rem;
+  color: #10b981;
+}
+
+.btn-verde {
+  background-color: #10b981;
+  color: #0f172a;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-verde:hover {
+  background-color: #34d399;
+}
+
+/* Fundo escuro atrás da tela flutuante */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 15px;
+}
+
+.modal-overlay.oculto,
+.conteudo-metodo.oculto {
+  display: none !important;
+}
+
+/* Caixa principal do modal */
+.modal-box {
+  background: #1e293b;
+  color: #f8fafc;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 16px;
+  padding: 25px;
+  position: relative;
+  border: 1px solid #334155;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.btn-fechar {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.resumo-box {
+  background: #0f172a;
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.valor-destaque {
+  color: #10b981;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+/* Abas Pix / Cartão */
+.abas-pagamento {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.aba {
+  flex: 1;
+  padding: 10px;
+  background: #0f172a;
+  color: #94a3b8;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.aba.ativa {
+  background: #10b981;
+  color: #0f172a;
+  border-color: #10b981;
+}
+
+/* Área Pix */
+#area-pix {
+  text-align: center;
+}
+
+#img-qrcode {
+  margin: 12px auto;
+  border-radius: 8px;
+  border: 6px solid #fff;
+}
+
+.copia-cola {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.copia-cola input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+}
+
+.copia-cola button {
+  padding: 8px 14px;
+  background: #334155;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.aviso-status {
+  margin-top: 15px;
+  font-size: 0.85rem;
+  color: #fbbf24;
+}
+
+/* Área Cartão */
+#form-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#form-cartao input {
+  padding: 11px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #fff;
+  width: 100%;
+}
+
+.linha-dupla {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 5px;
+}
+
+/* ==========================================
+   ADAPTAÇÃO PARA CELULARES (TELAS ATÉ 768PX)
+   ========================================== */
+@media (max-width: 768px) {
+  
+  /* 1. Cabeçalho e links do topo empilhados/organizados */
+  #cabecalho nav ul {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    padding: 15px;
+  }
+
+  #cabecalho .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  /* 2. Espaçamento da página e container */
+  body {
+    padding-bottom: 120px; /* Espaço extra para a barra inferior maior no mobile */
+  }
+
+  .container,
+  #secao_calendario {
+    padding: 10px;
+  }
+
+  #calendario,
+  #calendario-admin {
+    padding: 12px;
+    border-radius: 12px;
+  }
+  
+  /* Centraliza e ajusta o tamanho dos títulos acima da agenda */
+#msg_bem_vindo,
+#reservas {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 0 15px;
+}
+
+#msg_bem_vindo {
+  margin-top: 20px;
+  margin-bottom: 6px;
+}
+
+#msg_bem_vindo h1 {
+  font-size: 1.6rem; /* Diminui o título principal */
+  font-weight: 700;
+}
+
+#reservas {
+  margin-bottom: 18px;
+}
+
+#reservas h2 {
+  font-size: 1.05rem; /* Diminui o subtítulo */
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+/* Ajuste ainda mais compacto no celular */
+@media (max-width: 768px) {
+  #msg_bem_vindo h1 {
+    font-size: 1.35rem;
+  }
+
+  #reservas h2 {
+    font-size: 0.95rem;
+  }
+}
+  /* 3. Barra superior do FullCalendar (Título e botões < > Hoje) */
+  .fc .fc-toolbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .fc .fc-toolbar-title {
+    font-size: 1.15rem;
+  }
+
+  .fc .fc-button {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+
+  /* 4. Barra flutuante inferior de pagamento (Empilha texto e botão) */
+  .barra-flutuante {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    text-align: center;
+  }
+
+  .barra-flutuante .btn-verde {
+    width: 100%; /* Botão ocupa a largura toda para facilitar o toque com o polegar */
+  }
+
+  /* 5. Telas flutuantes (Modais de Pagamento e Login) */
+  .modal-box {
+    padding: 20px 15px;
+    max-height: 90vh;
+    overflow-y: auto; /* Permite rolar dentro do modal se a tela for muito baixa */
+  }
+
+  .abas-pagamento {
+    flex-direction: column; /* Abas Pix e Cartão uma embaixo da outra */
+  }
+
+  .linha-dupla {
+    flex-direction: column; /* Validade e CVV do cartão empilhados */
+  }
+
+  @media (max-width: 768px) {
+  /* 1. Faz o container pai ocupar 100% da largura sem apertar nas laterais */
+  main,
+  #secao_calendario,
+  .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 8px !important;
+    margin: 0 !important;
+  }
+
+  /* 2. Aumenta a largura e dá uma altura generosa para a agenda */
+  #calendario,
+  #calendario-admin {
+    width: 100% !important;
+    min-height: 68vh !important; /* Ocupa quase 70% da altura da tela do celular */
+    padding: 12px 8px !important;
+  }
+
+  /* 3. Aumenta a altura de cada linha de horário para facilitar o toque */
+  .fc .fc-timegrid-slot {
+    height: 55px !important;
+  }
+}
+}

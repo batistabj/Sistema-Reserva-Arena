@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Admin - Arena</title>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.22/index.global.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+
+  <!-- TELA DE LOGIN DO ADMIN -->
+  <div id="tela-login-admin" class="modal-overlay">
+    <div class="modal-box">
+      <h2>Acesso Restrito - Admin</h2>
+      <p style="color: #94a3b8; margin: 10px 0 20px; font-size: 0.9rem;">Entre com o e-mail do administrador da arena.</p>
+      <form id="form-admin-login" class="form-auth">
+        <input type="email" id="admin-email" placeholder="E-mail do Admin" required>
+        <input type="password" id="admin-senha" placeholder="Senha" required>
+        <button type="submit" class="btn-verde btn-full">Entrar no Painel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PAINEL PRINCIPAL (SÓ APARECE APÓS LOGIN) -->
+  <div id="painel-admin" class="oculto">
+    <header class="topo" style="display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto;">
+      <div>
+        <h1>Painel <span>Admin</span></h1>
+        <p>Clique em um horário vermelho para cancelar ou em um livre para bloquear</p>
+      </div>
+      <button id="btn-admin-sair" class="btn-verde" style="background: #ef4444; color: #fff;">Sair</button>
+    </header>
+
+    <main class="container" style="max-width: 1100px;">
+      <!-- BLOCO PARA CADASTRAR HORÁRIO FIXO (MENSALISTA) -->
+      <section class="resumo-box" style="margin-bottom: 25px;">
+        <h3 style="margin-bottom: 12px; color: #10b981;">+ Bloquear Horário Fixo (Mensalista Semanal)</h3>
+        <form id="form-mensalista" style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <select id="mens-dia" required style="padding: 10px; border-radius: 8px; background: #1e293b; color: #fff; border: 1px solid #334155;">
+            <option value="1">Toda Segunda-feira</option>
+            <option value="2">Toda Terça-feira</option>
+            <option value="3">Toda Quarta-feira</option>
+            <option value="4">Toda Quinta-feira</option>
+            <option value="5">Toda Sexta-feira</option>
+            <option value="6">Todo Sábado</option>
+            <option value="0">Todo Domingo</option>
+          </select>
+          <input type="time" id="mens-inicio" required style="padding: 10px; border-radius: 8px; background: #1e293b; color: #fff; border: 1px solid #334155;">
+          <input type="time" id="mens-fim" required style="padding: 10px; border-radius: 8px; background: #1e293b; color: #fff; border: 1px solid #334155;">
+          <input type="text" id="mens-nome" placeholder="Nome do Time / Responsável" required style="flex: 1; min-width: 180px; padding: 10px; border-radius: 8px; background: #1e293b; color: #fff; border: 1px solid #334155;">
+          <button type="submit" class="btn-verde">Fixar Horário</button>
+        </form>
+      </section>
+
+      <!-- AGENDA COMPLETA DO ADMIN -->
+      <div id="calendario-admin"></div>
+    </main>
+  </div>
+
+  <script src="src/js/admin.js"></script>
+</body>
+</html>
